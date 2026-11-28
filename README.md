@@ -1,46 +1,47 @@
-# Nothing — Landing Page (Lab #10 / Final Project)
+# Лендінг Nothing
 
-* **Варіант:** 2 — **Nothing** (сторінка `v2 Nothing` у Figma)
-* **Методологія:** **BEM + ITCSS**
-* **Посилання на макет:** *встав сюди посилання на макет Figma*
-* **Посилання на демо (GitHub Pages):** 
+- Варіант: 2
+- Макет (Figma): https://www.figma.com/design/xIVUXiPZ3hdpEFiIC0qbTL/BOSE-New-Version?node-id=6802-139&p=f&t=tAUceb5DWq1YiU9g-0
+- Демо (GitHub Pages): https://mykhailyshynaviktoriia.github.io/landing-nothing/
 
 ## Команди запуску
 
-* Встановлення залежностей: `npm install`
-* Режим розробки: `npm run dev`
-* Збірка проєкту: `npm run build`
-* Локальний перегляд збірки: `npm run preview`
-* Перевірка стилів (Stylelint): `npm run lint`
-* Форматування коду (Prettier): `npm run format`
-* Обробка зображень та іконок: `npm run images`
+    npm install
+    npm run dev
+    npm run build
+    npm run preview
+    npm run lint
+    npm run format
+    npm run images
 
-## Декомпозиція сторінки на БЕМ-блоки
+## Декомпозиція сторінки на BEM-блоки
 
-Сторінка розбита на незалежні БЕМ-блоки (один блок — один SCSS-файл):
-
-* `c-header` — шапка сайту з логотипом, дією виклику та меню-оверлеєм без JavaScript (`:checked ~`)
-* `c-hero` — головний банер із заголовком і кадруванням за `Image logic`
-* `c-section-title` — спільний заголовок секцій у стилі макета
-* `c-product-card` (`c-products`) — картка рекомендованого товару (`Phone (1)`, `Ear (2)`, `Ear (stick)`) та сітка/список секції
-* `c-category-card` (`c-categories`) — картка категорії (`All products`, `Audio`, `Accessories`) з парою зображень і кнопкою перегляду
-* `c-about` — повноширинний текстурний банер і блок «About us»[cite: 2, 10, 11]
-* `c-field` / `c-button` / `c-contacts` — форма зворотного зв'язку, стани кнопок/полів і контактні дані[cite: 3, 18, 19, 23, 24]
-* `c-footer` — підвал сторінки
-
-Зовнішні відступи та позиціонування елементів задаються через мікси батьківських класів (наприклад, `c-product-card c-products__item`, `c-category-card c-categories__item`), без `id` у селекторах, тегових селекторів всередині блоків і без зайвого `!important`.
+- header (c-header) — верхня панель навігації, логотип бренду та елементи керування.
+- hero — головний екран із заголовком (Bring joy back to the everyday) та банером (hero-banner.webp).
+- recommended — блок рекомендованих товарів (наприклад, Phone (1) та аксесуари).
+- categories — розділ перегляду товарів за категоріями.
+- footer (c-footer) — підвал сторінки з додатковою інформацією та посиланнями.
 
 ## Архітектура стилів
 
-Стилі організовані за методологією **ITCSS** (від загального до конкретного) з префіксами `o-` (об'єкти), `c-` (компоненти) та `u-` (утиліти)[cite: 40]:
+Стилі організовано на базі SCSS із поєднанням методології BEM (іменування блоків, елементів і модифікаторів) та шаруватої архітектури ITCSS (від базових налаштувань, змінних, міксинів і скидання стилів до сітки, компонентів та утиліт), зібраних через Vite та Pug.
 
-```text
-src/styles/
-├── 1-settings/     # змінні, дизайн-токени (кольори, шрифти, радіуси, брейкпоинти)
-├── 2-tools/        # міксини медіазапитів (mobile first: tablet, desktop)
-├── 3-generic/      # скидання стилів, box-sizing
-├── 4-elements/     # базові стилі тегів без класів (body, заголовки, списки)
-├── 5-objects/      # структурні сутності без оформлення (o-container, o-grid)
-├── 6-components/   # БЕМ-блоки (c-header, c-hero, c-product-card, c-category-card тощо)
-├── 7-utilities/    # службові класи з префіксом u- (u-visually-hidden)
-└── main.scss       # єдина точка входу, підключення шарів строго від 1 до 7
+## Сітка: параметри та реалізація
+
+- Ключові точки адаптивності (breakpoints): 320px, 744px, 1260px.
+- Реалізація: сітка побудована на CSS Grid / Flexbox із контейнером та адаптивними колонками і відступами (gap / padding), які змінюються між мобільною, планшетною та десктопною ширинами.
+
+## Перевірка Pixel Perfect, W3C Validator та PageSpeed Insights
+
+- W3C Markup Validation: HTML/розмітка перевірена у W3C Validator без помилок.
+- Google PageSpeed Insights: показники продуктивності — 95+ на мобільних пристроях та 100 на десктопі після розміщення hero-banner.webp у public/ і оптимізації завантаження.
+- Pixel Perfect: звірка накладання макета на живу верстку виконана на ширинах 320px, 744px та 1260px.
+
+| Перевірка | Скріншот |
+| --- | --- |
+| W3C Validator | ![W3C Validator](./screenshots/w3c-validation.png) |
+| PageSpeed Mobile (95+) | ![PageSpeed Mobile](./screenshots/pagespeed-mobile.png) |
+| PageSpeed Desktop (100) | ![PageSpeed Desktop](./screenshots/pagespeed-desktop.png) |
+| Pixel Perfect 320px | ![Pixel Perfect 320px](./screenshots/pixel-perfect-320.png) |
+| Pixel Perfect 744px | ![Pixel Perfect 744px](./screenshots/pixel-perfect-744.png) |
+| Pixel Perfect 1260px | ![Pixel Perfect 1260px](./screenshots/pixel-perfect-1260.png) |
