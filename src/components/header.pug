@@ -7,15 +7,17 @@ header.c-header
         a.c-header__icon-link(href="tel:+12345555555" aria-label="Call us")
           img.c-header__icon(src="/landing-nothing/icons/Icon-Phone-call.svg" alt="" width="24" height="24")
       input#nav-toggle.c-header__toggle-input(type="checkbox")
-      label.c-header__icon-btn(for="nav-toggle" aria-label="Open menu")
+      label.c-header__icon-btn(for="nav-toggle")
         img.c-header__icon.c-header__icon--default(src="/landing-nothing/icons/Icon-Burger-menu.svg" alt="" width="24" height="24")
         img.c-header__icon.c-header__icon--hover(src="/landing-nothing/icons/Icon-Burger-menu-hover.svg" alt="" width="24" height="24")
+        span.u-sr-only Open menu
       .c-header__drawer
         .o-container
           .c-header__bar
             a.c-header__logo(href="#recommended") NOTHING (R)
-            label.c-header__icon-btn(for="nav-toggle" aria-label="Close menu")
+            label.c-header__icon-btn(for="nav-toggle")
               img.c-header__icon(src="/landing-nothing/icons/Icon-Close.svg" alt="" width="24" height="24")
+              span.u-sr-only Close menu
           nav.c-header__nav(aria-label="Main navigation")
             ul.c-header__nav-list
               li.c-header__nav-item
